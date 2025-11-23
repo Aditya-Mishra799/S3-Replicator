@@ -2,11 +2,11 @@
 
 **The service assumes idempotency based on the S3 object key (i.e. the `s3_key`).**
 
-This repository implements a lightweight event-driven replication worker that copies objects from AWS S3 to Google Cloud Storage (GCS). It's intended as a simple, production-minded example suitable for Cloud / Backend / Data engineers.
+This repository implements a lightweight event-driven replication worker that copies objects from AWS S3 to Google Cloud Storage (GCS).
 
 ---
 
-**What this service does**
+**Working:**
 
 - Exposes an HTTP POST endpoint `/v1/replicate` which accepts a JSON body `{ "s3_bucket": "source-bucket-name", "s3_key": "path/to/file.csv" }`.
 - Streams an object from S3 using `boto3` (memory-efficient StreamingBody) and uploads that stream to a pre-configured GCS bucket using `google-cloud-storage`.
@@ -135,13 +135,18 @@ When a file already exists you'll get `"already_exists": true` and the returned 
 
 ---
 
-**Sequence diagram (simple ASCII)**
+**Sequence diagram**
 
 Client -> HTTP POST /v1/replicate
+
 HTTP Server(app) -> run_in_threadpool -> replicate_object
+
 replicate_object -> S3 (GetObject stream)
+
 replicate_object -> GCS (upload_from_file using streamed body)
+
 GCS -> returns success
+
 replicate_object -> return result -> HTTP Server -> Client
 
 ---
