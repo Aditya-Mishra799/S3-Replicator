@@ -5,6 +5,7 @@
 This repository implements a lightweight event-driven replication worker that copies objects from AWS S3 to Google Cloud Storage (GCS).
 
 ---
+## Python Version: Python 3.14.0 
 
 **Working:**
 
